@@ -2,7 +2,7 @@
 
 Groupd is an assignment management app for student teams and instructors. Instructors organize courses, enroll students, publish assignments and review submission activity. Students join groups, track deadlines and submit work individually or for their team.
 
-[Live frontend](https://groupd-navy.vercel.app) · [Walkthrough video](https://drive.google.com/file/d/1ko1t882LokECXr65FtbrQ_PRZ9zroSwo/view?usp=drive_link)
+[Walkthrough video](https://drive.google.com/file/d/1ko1t882LokECXr65FtbrQ_PRZ9zroSwo/view?usp=drive_link)
 
 | Student assignment | Instructor tracking |
 | --- | --- |
