@@ -4,7 +4,7 @@ import {
   Books,
   FileText,
   MagnifyingGlass,
-  PencilSimple,
+  ArrowUpRight,
   Plus,
   TrashSimple,
   Users,
@@ -15,14 +15,6 @@ import EmptyState from '../../components/common/EmptyState';
 import ConfirmDialog from '../../components/common/ConfirmDialog';
 import { useCourseStore } from '../../stores/courseStore';
 import toast from 'react-hot-toast';
-
-const COURSE_SIGNAL_ICONS = [Books, FileText, Users];
-
-function pickSignalIcon(course) {
-  const seed = `${course.code || ''}${course.name || ''}`;
-  const hash = seed.split('').reduce((sum, character) => sum + character.charCodeAt(0), 0);
-  return COURSE_SIGNAL_ICONS[hash % COURSE_SIGNAL_ICONS.length];
-}
 
 export default function CoursesList() {
   const navigate = useNavigate();
@@ -91,7 +83,7 @@ export default function CoursesList() {
         <div className="my-courses-architectural__copy">
           <p className="my-courses-architectural__eyebrow">Admin Workspace</p>
           <h1 className="my-courses-architectural__title">My Courses</h1>
-          <p className="my-courses-architectural__subtitle">Manage courses and curriculum.</p>
+          <p className="my-courses-architectural__subtitle" role="status">{isLoading ? "Loading courses…" : `${filteredCourses.length} of ${courses.length} courses`}</p>
         </div>
 
         <div className="my-courses-architectural__controls">
@@ -100,7 +92,7 @@ export default function CoursesList() {
             <input
               id="course-search"
               type="search"
-              placeholder="QUERY_ID"
+              placeholder="Search by title or code"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               aria-label="Search courses"
@@ -145,33 +137,19 @@ export default function CoursesList() {
         />
       ) : (
         <StaggerGroup className="my-courses-architectural__grid">
-          {filteredCourses.map((course) => {
-            const SignalIcon = pickSignalIcon(course);
-
-            return (
+          {filteredCourses.map((course) => (
             <FadeUp key={course._id}>
               <article className="my-courses-architectural__card">
                 <div className="my-courses-architectural__card-head">
                   <span className="my-courses-architectural__course-code">{course.code || 'UNTITLED'}</span>
 
                   <div className="my-courses-architectural__card-tools">
-                    <SignalIcon size={14} weight="bold" className="my-courses-architectural__signal" />
-
                     <div className="my-courses-architectural__admin-actions">
-                      <button
-                        type="button"
-                        onClick={() => navigate(`/admin/courses/${course._id}`)}
-                        className="my-courses-architectural__icon-action"
-                        aria-label="Edit course"
-                      >
-                        <PencilSimple size={16} />
-                      </button>
-
                       <button
                         type="button"
                         onClick={() => setCourseToDelete(course)}
                         className="my-courses-architectural__icon-action my-courses-architectural__icon-action--danger"
-                        aria-label="Delete course"
+                        aria-label={`Delete ${course.name}`}
                       >
                         <TrashSimple size={16} />
                       </button>
@@ -184,7 +162,7 @@ export default function CoursesList() {
                   className="my-courses-architectural__card-main"
                   onClick={() => navigate(`/admin/courses/${course._id}`)}
                 >
-                  <h3 className="my-courses-architectural__course-name">{course.name}</h3>
+                  <span className="my-courses-architectural__course-name">{course.name}<ArrowUpRight size={20} aria-hidden="true" /></span>
                   <p className="my-courses-architectural__course-description">
                     {course.description || 'No description available.'}
                   </p>
@@ -202,15 +180,14 @@ export default function CoursesList() {
                   <div className="my-courses-architectural__stat">
                     <span>
                       <FileText size={12} weight="bold" />
-                      Tasks
+                      Assignments
                     </span>
                     <strong>{course.assignmentCount ?? 0}</strong>
                   </div>
                 </div>
               </article>
             </FadeUp>
-            );
-          })}
+          ))}
         </StaggerGroup>
       )}
 

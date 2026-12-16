@@ -6,7 +6,7 @@ Groupd is an assignment management app for student teams and instructors. Instru
 
 | Student assignment | Instructor tracking |
 | --- | --- |
-| ![Student submission and assignment details](docs/screenshots/student-assignment-submission.png) | ![Instructor submission tracker](docs/screenshots/admin-submission-tracker.png) |
+| ![Student submission and assignment details](docs/screenshots/student-assignment-submission.png) | ![Instructor course workspace](docs/screenshots/admin-courses.png) |
 
 ## Run locally
 

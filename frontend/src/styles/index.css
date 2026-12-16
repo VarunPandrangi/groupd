@@ -14338,3 +14338,17 @@
     padding: 20px;
   }
 }
+
+.my-courses-architectural__course-name { display: flex; align-items: flex-start; gap: 14px; justify-content: space-between; overflow-wrap: anywhere; }
+.my-courses-architectural__course-name svg { flex-shrink: 0; margin-top: .15em; color: #b00820; transition: transform 150ms ease; }
+.my-courses-architectural__card-main:is(:hover,:focus-visible) .my-courses-architectural__course-name svg { transform: translate(2px,-2px); }
+.my-courses-architectural__card-main:focus-visible, .my-courses-architectural__icon-action:focus-visible { outline: 2px solid #b00820; outline-offset: -3px; }
+.my-courses-architectural__search { min-width: 0; }
+.my-courses-architectural__search input { min-width: 0; }
+.my-courses-architectural__card > div:first-child { border-top: 3px solid #a70b20; }
+@media (max-width: 530px) {
+ .my-courses-architectural__controls { display: flex; flex-wrap: wrap; }
+ .my-courses-architectural__search { width: 100%; }
+ .my-courses-architectural__course-name { font-size: clamp(1.3rem, 7vw, 1.8rem); }
+}
+@media (prefers-reduced-motion: reduce) { .my-courses-architectural__course-name svg { transition: none; } }
