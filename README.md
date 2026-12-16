@@ -57,3 +57,15 @@ The [Vite UI](http://localhost:5173) proxies `/api/v1` to port 5000. Set `VITE_A
 | [Submission flow](backend/src/routes/submission.routes.js) | Prepare and confirm a submission with a short-lived token and separate uniqueness rules for team and individual work |
 | [Demo dataset](backend/seed_full_simulation.js) | Scenario seeding with course enrollment, assignments, teams and submissions |
 | [Screenshots](docs/screenshots) | Student and instructor workflows |
+
+## From assignment to submission
+
+```mermaid
+flowchart LR
+  A["Instructor creates a course"] --> B["Enrolls students and publishes an assignment"]
+  B --> C["Student or team prepares a submission"]
+  C --> D["Finalize with confirmation"]
+  D --> E["Instructor reviews the submission tracker"]
+```
+
+A course team can trace who has submitted in the same workspace students use to find assignments and coordinate group work.
