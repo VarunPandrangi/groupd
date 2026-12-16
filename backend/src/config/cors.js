@@ -5,13 +5,7 @@ export const corsOptions = {
     // allow server-to-server or no-origin requests
     if (!origin) return callback(null, true);
 
-    // allow your frontend (handles small variations)
-    if (origin.startsWith(allowed)) {
-      return callback(null, true);
-    }
-
-    // DO NOT throw error → just block silently
-    return callback(null, false);
+    return callback(null, origin === allowed);
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
