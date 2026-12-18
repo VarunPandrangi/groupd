@@ -1,5 +1,7 @@
 # Groupd
 
+[Workflow overview](#workflow-overview) · [Quick check](#quick-check) · [Screens and results](#screens-and-results)
+
 Groupd is an assignment management app for student teams and instructors. Instructors organize courses, enroll students, publish assignments and review submission activity. Students join groups, track deadlines and submit work individually or for their team.
 
 [Walkthrough video](https://drive.google.com/file/d/1ko1t882LokECXr65FtbrQ_PRZ9zroSwo/view?usp=drive_link)
@@ -69,3 +71,33 @@ flowchart LR
 ```
 
 A course team can trace who has submitted in the same workspace students use to find assignments and coordinate group work.
+
+## Workflow overview
+
+![Assignment workflow](docs/workflow.svg)
+
+1. Open a course.
+2. Find an assignment.
+3. Submit the work.
+4. Check its status.
+
+## Quick check
+
+1. Start the demo.
+2. Sign in as a student.
+3. Open an enrolled course.
+4. Select an assignment.
+5. Open its submission view.
+6. Check the status after submission.
+
+**Expected result.** The course lists its assignments. The submission view shows the status of the work.
+
+**If the check fails.** If the assignment is missing, check the student’s course enrollment. For a group assignment, check the group membership.
+
+## Screens and results
+
+![Student course list](docs/screenshots/student-courses.png)
+
+![Assignment details](docs/screenshots/student-assignment.png)
+
+![Assignment submission view](docs/screenshots/student-assignment-submission.png)
