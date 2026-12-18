@@ -1,6 +1,6 @@
 # Groupd
 
-[Workflow overview](#workflow-overview) · [Quick check](#quick-check) · [Screens and results](#screens-and-results)
+[Workflow overview](#workflow-overview) · [Quick check](#quick-check)
 
 Groupd is an assignment management app for student teams and instructors. Instructors organize courses, enroll students, publish assignments and review submission activity. Students join groups, track deadlines and submit work individually or for their team.
 
@@ -27,6 +27,10 @@ docker compose exec backend npm run seed:simulation
 ```
 
 Sign in as `admin@groupd.com` for the instructor view or `s1@groupd.com` for the student view. The seeded password for both accounts is `test@123`.
+
+![Sign in to the course workspace.](docs/screenshots/login.png)
+
+![Open a course from the student course list.](docs/screenshots/student-courses.png)
 
 ## Develop without containers
 
@@ -72,6 +76,10 @@ flowchart LR
 
 A course team can trace who has submitted in the same workspace students use to find assignments and coordinate group work.
 
+![Review assignment instructions and submission status.](docs/screenshots/student-assignment.png)
+
+![Submit work from the assignment page.](docs/screenshots/student-assignment-submission.png)
+
 ## Workflow overview
 
 ![Assignment workflow](docs/workflow.svg)
@@ -93,11 +101,3 @@ A course team can trace who has submitted in the same workspace students use to 
 **Expected result.** The course lists its assignments. The submission view shows the status of the work.
 
 **If the check fails.** If the assignment is missing, check the student’s course enrollment. For a group assignment, check the group membership.
-
-## Screens and results
-
-![Student course list](docs/screenshots/student-courses.png)
-
-![Assignment details](docs/screenshots/student-assignment.png)
-
-![Assignment submission view](docs/screenshots/student-assignment-submission.png)
