@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { Assignment } from '../models/assignment.model.js';
 import { Course } from '../models/course.model.js';
 import { Group } from '../models/group.model.js';
@@ -183,7 +184,16 @@ async function assertIndividualSubmissionEligibility({ user, assignment }) {
   }
 }
 
-function validateConfirmationToken({ token, user, assignmentId, groupId = null }) {
+// Bind confirmation to the terms and roster present when the student started.
+function submissionRevision(assignment, group) {
+  const members = (group?.members ?? []).map(String).sort();
+  return createHash('sha256')
+    .update(JSON.stringify([assignment.updatedAt, assignment.dueDate, members]))
+    .digest('hex');
+}
+
+function validateConfirmationToken({ token, user, assignmentId, assignment, group = null }) {
+  const groupId = group?._id.toString() ?? null;
   let payload;
 
   try {
@@ -215,6 +225,9 @@ function validateConfirmationToken({ token, user, assignmentId, groupId = null }
       'INVALID_CONFIRMATION_TOKEN',
       'Invalid confirmation token. Please retry submission.'
     );
+  }
+  if (payload.revision !== submissionRevision(assignment, group)) {
+    throw httpError(409, 'SUBMISSION_CHANGED', 'The assignment or team changed. Review it and confirm again.');
   }
 }
 
@@ -255,6 +268,7 @@ export async function prepareSubmissionConfirmation(userId, assignmentId) {
       confirmation_token: generateSubmissionConfirmationToken({
         userId: user._id.toString(),
         groupId: group._id.toString(),
+        revision: submissionRevision(assignment, group),
         assignmentId,
       }),
       expires_in_seconds: 300,
@@ -268,6 +282,7 @@ export async function prepareSubmissionConfirmation(userId, assignmentId) {
     confirmation_token: generateSubmissionConfirmationToken({
       userId: user._id.toString(),
       groupId: null,
+      revision: submissionRevision(assignment),
       assignmentId,
     }),
     expires_in_seconds: 300,
@@ -296,7 +311,8 @@ export async function confirmSubmission(userId, assignmentId, confirmationToken)
         token: confirmationToken,
         user,
         assignmentId,
-        groupId: group._id.toString(),
+        assignment,
+        group,
       });
 
       submission = await Submission.create({
@@ -315,7 +331,7 @@ export async function confirmSubmission(userId, assignmentId, confirmationToken)
         token: confirmationToken,
         user,
         assignmentId,
-        groupId: null,
+        assignment,
       });
 
       submission = await Submission.create({

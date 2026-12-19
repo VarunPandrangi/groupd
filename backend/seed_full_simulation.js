@@ -656,6 +656,18 @@ async function runValidationChecks({
     throw new Error('Unable to find ungrouped student scenario for individual submission.');
   }
 
+  results.push(await expectErrorCase(
+    'Reject confirmation after an assignment edit',
+    'SUBMISSION_CHANGED',
+    async () => {
+      const studentId = ungroupedScenario.student._id;
+      const assignmentId = ungroupedScenario.assignment.id;
+      const pending = await submissionService.prepareSubmissionConfirmation(studentId, assignmentId);
+      await Assignment.updateOne({ _id: assignmentId }, { $inc: { __v: 1 } });
+      await submissionService.confirmSubmission(studentId, assignmentId, pending.confirmation_token);
+    }
+  ));
+
   const submissionCountBeforeCase5 = await Submission.countDocuments({});
   const case5 = await expectSuccessCase(
     'Case 5 - ungrouped student can submit individual assignment',

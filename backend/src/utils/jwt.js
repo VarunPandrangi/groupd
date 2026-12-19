@@ -26,13 +26,14 @@ export function verifyRefreshToken(token) {
   return jwt.verify(token, env.JWT_REFRESH_SECRET);
 }
 
-export function generateSubmissionConfirmationToken({ userId, groupId, assignmentId }) {
+export function generateSubmissionConfirmationToken({ userId, groupId, assignmentId, revision }) {
   return jwt.sign(
     {
       action: 'submission_confirmation',
       userId,
       groupId,
       assignmentId,
+      revision,
     },
     env.JWT_SECRET,
     {
